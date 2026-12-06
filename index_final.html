@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Death Note | Anime World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070709;
+      --bg-card: #121216;
+      --bg-card-hover: #18181e;
+      --primary: #e50914;
+      --primary-glow: rgba(229, 9, 20, 0.4);
+      --text-main: #f4f4f6;
+      --text-muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    .logo,
+    .cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      background: rgba(7, 7, 9, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 3px;
+      text-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 50px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(229, 9, 20, 0.18);
+      box-shadow: 0 0 15px rgba(229, 9, 20, 0.25);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: auto;
+      display: flex;
+      align-items: center;
+      padding: 120px 8% 60px;
+      background:
+        linear-gradient(90deg, #070709 10%, rgba(7, 7, 9, 0.85) 55%, rgba(7, 7, 9, 0.3) 100%),
+        linear-gradient(0deg, #070709 5%, transparent 45%),
+        url("deathnote-bg.jpg") center/cover no-repeat;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 660px;
+      animation: fadeUp 0.9s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(50px, 8vw, 92px);
+      line-height: 1.05;
+      margin-bottom: 22px;
+      letter-spacing: 4px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+      text-shadow: 0 0 25px var(--primary-glow);
+    }
+
+    .hero p {
+      color: #d1d5db;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .hero p strong {
+      color: #fff;
+    }
+
+    .hero p .highlight {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 26px 0 32px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: white;
+      padding: 15px 30px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(229, 9, 20, 0.3);
+    }
+
+    .btn:hover {
+      background: #b80710;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(229, 9, 20, 0.55);
+    }
+
+    /* COMMON SECTIONS */
+    section {
+      padding: 95px 8%;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 55px;
+    }
+
+    .heading {
+      font-size: clamp(30px, 5vw, 42px);
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+
+    .heading span {
+      color: var(--primary);
+    }
+
+    .sub-heading {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* STORY SECTION */
+    .story-wrapper {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    .story-quote {
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: #fff;
+      padding: 25px;
+      border-left: 3px solid var(--primary);
+      border-right: 3px solid var(--primary);
+      background: linear-gradient(90deg, rgba(229, 9, 20, 0.08), transparent, rgba(229, 9, 20, 0.08));
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-style: italic;
+    }
+
+    .story-chapters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .chapter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .chapter-card:hover {
+      border-color: rgba(229, 9, 20, 0.5);
+      transform: translateY(-5px);
+    }
+
+    .chapter-num {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .chapter-card h3 {
+      font-size: 19px;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .chapter-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    /* MOVIES & EPISODES SECTION */
+    .movies-section {
+      background: #0c0c10;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ALL EPISODES CARD (FULL WIDTH ON DESKTOP) */
+    .episodes-wrapper {
+      width: 100%;
+      max-width: 1050px;
+      margin: 0 auto 55px;
+    }
+
+    .episodes-wrapper .movie-card {
+      width: 100%;
+    }
+
+    .episodes-wrapper .movie-img-box {
+      height: 360px;
+    }
+
+    /* 2 SPECIAL MOVIES HEADING */
+    .movies-sub-header {
+      text-align: center;
+      margin: 10px auto 35px;
+    }
+
+    .movies-sub-header h3 {
+      font-size: clamp(24px, 4vw, 32px);
+      letter-spacing: 2px;
+      color: #fff;
+      display: inline-block;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .movies-sub-header h3 span {
+      color: var(--primary);
+    }
+
+    /* DONO SPECIAL MOVIES (HALF-HALF ON DESKTOP) */
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      width: 100%;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .movie-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .movie-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(229, 9, 20, 0.15);
+    }
+
+    .movie-img-box {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      overflow: hidden;
+      background: #1a1a22;
+    }
+
+    .movie-img-box img {
+      width: 100%;
+      height: 100%;
+      object-position: center;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .movie-card:hover .movie-img-box img {
+      transform: scale(1.07);
+    }
+
+    .movie-img-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bg-card) 5%, transparent 60%);
+    }
+
+    .movie-year {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(229, 9, 20, 0.4);
+      z-index: 2;
+    }
+
+    .movie-body {
+      padding: 16px 24px 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .movie-subtitle {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .movie-body h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .movie-body p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    .movie-body .btn {
+      width: 100%;
+    }
+
+    /* CHARACTERS SECTION */
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      width: 100%;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .cast-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.35s ease;
+      position: relative;
+      width: 100%;
+    }
+
+    .cast-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 12px 30px rgba(229, 9, 20, 0.18);
+    }
+
+    .cast-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      overflow: hidden;
+      background: #1a1a22;
+    }
+
+    .cast-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .cast-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .cast-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bg-card) 2%, transparent 50%);
+    }
+
+    .cast-role {
+      position: absolute;
+      bottom: 12px;
+      left: 15px;
+      background: rgba(229, 9, 20, 0.9);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      z-index: 2;
+    }
+
+    .cast-info {
+      padding: 18px 20px 22px;
+      text-align: left;
+    }
+
+    .cast-info h3 {
+      font-size: 19px;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .cast-info p {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* ANIME INFORMATION */
+    .info {
+      background: #0c0c10;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 18px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .info-box {
+      padding: 26px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .info-box:hover {
+      border-color: rgba(229, 9, 20, 0.4);
+      background: var(--bg-card-hover);
+    }
+
+    .info-box h3 {
+      color: var(--primary);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .info-box p {
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    /* TELEGRAM */
+    .telegram {
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(229, 9, 20, 0.14), var(--bg-dark) 70%);
+      padding: 90px 8%;
+      border-top: 1px solid var(--border);
+    }
+
+    .telegram h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      margin-bottom: 16px;
+    }
+
+    .telegram h2 span {
+      color: var(--primary);
+    }
+
+    .telegram p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 580px;
+      margin: 0 auto 30px;
+      font-size: 15px;
+    }
+
+    .telegram-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      background: #229ED9;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: 0.3s;
+      box-shadow: 0 6px 20px rgba(34, 158, 217, 0.3);
+    }
+
+    .telegram-btn:hover {
+      background: #1b87ba;
+      transform: translateY(-3px);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px 15px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      background: #050507;
+    }
+
+    .owner {
+      font-family: 'Cinzel', serif;
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-top: 12px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 850px) {
+      .story-chapters {
+        grid-template-columns: 1fr;
+      }
+
+      .episodes-wrapper .movie-img-box {
+        height: 290px;
+      }
+    }
+
+    @media(max-width: 650px) {
+      nav {
+        padding: 14px 5%;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .nav-links {
+        gap: 4px;
+        padding: 4px;
+      }
+
+      .nav-links a {
+        padding: 6px 2px;
+        font-size: 9px;
+        margin: 0px 2px;
+      }
+
+      section {
+        padding: 70px 6%;
+      }
+
+      .movies-grid,
+      .cast-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .movie-img-box,
+      .episodes-wrapper .movie-img-box,
+      .cast-img-wrap {
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- MAIN WEBSITE -->
+  <div id="mainWebsite">
+    <!-- NAVBAR -->
+    <nav>
+      <div class="logo">DEATH NOTE</div>
+      <div class="nav-links">
+        <a href="#story">Story</a>
+        <a href="#movies">Movies</a>
+        <a href="#cast">Characters</a>
+        <a href="#info">Info</a>
+      </div>
+    </nav>
+
+    <!-- HERO / INTRO -->
+    <header class="hero">
+      <div class="hero-content">
+        <h1>DEATH <span>NOTE</span></h1>
+        <p>
+          <strong>Light Yagami</strong>, a genius high-school student, stumbles upon a mysterious black notebook dropped by a Shinigami. Anyone whose name is written inside meets an inevitable death.
+          <br><br>
+          Determined to cleanse the world of evil, Light takes on the alias <strong>Kira</strong> to reign as the <span class="highlight">God of the New World</span>—until the world's greatest detective, <strong>L</strong>, steps out of the shadows to hunt him down.
+        </p>
+        <div class="meta-badges">
+          <span class="badge">2006 – 2007</span>
+          <span class="badge">37 Episodes</span>
+          <span class="badge">Studio Madhouse</span>
+          <span class="badge">★ 9.0 IMDb</span>
+        </div>
+        <a href="#movies" class="btn">▶ EXPLORE MOVIES</a>
+      </div>
+    </header>
+
+    <!-- STORY (CHAPTER FORMAT) -->
+    <section id="story">
+      <div class="section-header">
+        <h2 class="heading">THE <span>STORY</span></h2>
+        <p class="sub-heading">A deadly game of cat and mouse where one mistake means instant death.</p>
+      </div>
+      <div class="story-wrapper">
+        <div class="story-quote">
+          "The human whose name is written in this note shall die."
+        </div>
+        <div class="story-chapters">
+          <div class="chapter-card">
+            <span class="chapter-num">ACT I • THE CURSE</span>
+            <h3>The Notebook Falls</h3>
+            <p>Bored with the human world, the Shinigami Ryuk drops his Death Note on Earth. Top student Light Yagami finds it and quickly discovers its terrifying power to end any life within 40 seconds.</p>
+          </div>
+          <div class="chapter-card">
+            <span class="chapter-num">ACT II • JUSTICE</span>
+            <h3>The Rise of Kira</h3>
+            <p>Driven by a warped sense of justice, Light begins executing criminals worldwide. Soon, the masses worship him as a unseen savior known as "Kira," sparking global panic and worship.</p>
+          </div>
+          <div class="chapter-card">
+            <span class="chapter-num">ACT III • CHECKMATE</span>
+            <h3>L Enters the Game</h3>
+            <p>Interpol turns to "L"—an enigmatic, eccentric genius who has never failed a case. A high-stakes psychological war begins as both geniuses try to uncover the other's true identity first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOVIES & ALL EPISODES -->
+    <section class="movies-section" id="movies">
+      <div class="section-header">
+        <h2 class="heading">DEATH NOTE <span>MOVIES</span></h2>
+        <p class="sub-heading">Experience the legendary rivalry condensed into two gripping director's cut films.</p>
+      </div>
+
+      <!-- ALL EPISODES (FULL WIDTH CARD) -->
+      <div class="episodes-wrapper">
+        <div class="movie-card">
+          <div class="movie-img-box">
+            <span class="movie-year">2006–2007 • 37 EPS</span>
+            <img src="https://www.yourdecoration.com/cdn/shop/files/abystyle-abydco733-death-note-group-poster-61x91-5cm_d654c2e6-4f89-42a1-a150-3ac3c128b775.jpg?v=1767620036&width=1200" alt="Death Note All Episodes" onerror="this.src='https://placehold.co/900x400/141418/e50914?text=DEATH+NOTE+ALL+EPISODES'">
+          </div>
+          <div class="movie-body">
+            <div class="movie-subtitle">COMPLETE ANIME SERIES</div>
+            <h3>ALL EPISODES</h3>
+            <p>Watch the full 37-episode psychological thriller series following Light Yagami and L's legendary battle from start to finish.</p>
+            <a href="https://t.me/DeathNoteOfKira/123" class="btn" target="_blank" rel="noopener noreferrer">▶ ALL EPISODES</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 SPECIAL MOVIES HEADING -->
+      <div class="movies-sub-header">
+        <h3>2 SPECIAL <span>MOVIES</span></h3>
+      </div>
+
+      <!-- DONO SPECIAL MOVIES (HALF-HALF ON DESKTOP) -->
+      <div class="movies-grid">
+        <div class="movie-card">
+          <div class="movie-img-box">
+            <span class="movie-year">2007 • 2H 10M</span>
+            <img src="https://m.media-amazon.com/images/I/6103u5u-alL._AC_UF894,1000_QL80_FMwebp_.jpg" alt="Death Note Relight 1" onerror="this.src='https://placehold.co/600x400/141418/e50914?text=DEATH+NOTE+RELIGHT+1'">
+          </div>
+          <div class="movie-body">
+            <div class="movie-subtitle">VISIONS OF A GOD</div>
+            <h3>DEATH NOTE RELIGHT 1</h3>
+            <p>Told from Ryuk's perspective in the Shinigami Realm, this film retells the intense first half of the series—chronicling Light's transformation into Kira and his iconic clash with L.</p>
+            <a href="https://t.me/DeathNoteOfKira/123" class="btn" target="_blank" rel="noopener noreferrer">▶ WATCH MOVIE</a>
+          </div>
+        </div>
+
+        <div class="movie-card">
+          <div class="movie-img-box">
+            <span class="movie-year">2008 • 1H 24M</span>
+            <img src="img.jpg" alt="Death Note Relight 2" onerror="this.src='https://placehold.co/600x400/141418/e50914?text=DEATH+NOTE+RELIGHT+2'">
+          </div>
+          <div class="movie-body">
+            <div class="movie-subtitle">L'S SUCCESSORS</div>
+            <h3>DEATH NOTE RELIGHT 2</h3>
+            <p>Following L's legacy, two brilliant orphans—Near and Mello—rise to challenge Kira's reign. As alliances fracture and traps tighten, Light's New World faces its ultimate test.</p>
+            <a href="https://t.me/DeathNoteOfKira/127" class="btn" target="_blank" rel="noopener noreferrer">▶ WATCH MOVIE</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARACTERS -->
+    <section class="cast" id="cast">
+      <div class="section-header">
+        <h2 class="heading">MAIN <span>CHARACTERS</span></h2>
+        <p class="sub-heading">The masterminds, pawns, and gods of death shaping the fate of humanity.</p>
+      </div>
+      <div class="cast-grid">
+        <div class="cast-card">
+          <div class="cast-img-wrap">
+            <img src="https://avatarfiles.alphacoders.com/293/thumb-350-293201.webp" alt="Light Yagami" onerror="this.src='https://placehold.co/400x450/141418/e50914?text=Light+Yagami'">
+            <span class="cast-role">KIRA</span>
+          </div>
+          <div class="cast-info">
+            <h3>LIGHT YAGAMI</h3>
+            <p>Japanese Voice: Mamoru Miyano</p>
+          </div>
+        </div>
+        <div class="cast-card">
+          <div class="cast-img-wrap">
+            <img src="https://i.pinimg.com/736x/10/83/39/108339d8bc532d548a0e2b843694b73a.jpg" alt="L Lawliet" onerror="this.src='https://placehold.co/400x450/141418/e50914?text=L+Lawliet'">
+            <span class="cast-role">DETECTIVE L</span>
+          </div>
+          <div class="cast-info">
+            <h3>L LAWLIET</h3>
+            <p>Japanese Voice: Kappei Yamaguchi</p>
+          </div>
+        </div>
+        <div class="cast-card">
+          <div class="cast-img-wrap">
+            <img src="https://thicc-uwu.mywaifulist.moe/waifus/misa-amane/IEieBDdRXf3TB3VqXbgej52dIy28GLzA4L5a1YEB.jpg?width=800" alt="Misa Amane" onerror="this.src='https://placehold.co/400x450/141418/e50914?text=Misa+Amane'">
+            <span class="cast-role">SECOND KIRA</span>
+          </div>
+          <div class="cast-info">
+            <h3>MISA AMANE</h3>
+            <p>Japanese Voice: Aya Hirano</p>
+          </div>
+        </div>
+        <div class="cast-card">
+          <div class="cast-img-wrap">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTCyO-7CIKr7RLqR78HUPEiwYw4BZuc_8A7Ho9DVU1AKFRw1_C2WhFfNY&s=10" alt="Ryuk" onerror="this.src='https://placehold.co/400x450/141418/e50914?text=Ryuk'">
+            <span class="cast-role">SHINIGAMI</span>
+          </div>
+          <div class="cast-info">
+            <h3>RYUK</h3>
+            <p>Japanese Voice: Shido Nakamura</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIME INFORMATION -->
+    <section class="info" id="info">
+      <div class="section-header">
+        <h2 class="heading">ANIME <span>INFORMATION</span></h2>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>Release</h3>
+          <p>2006 – 2007</p>
+        </div>
+        <div class="info-box">
+          <h3>Episodes</h3>
+          <p>37 Episodes</p>
+        </div>
+        <div class="info-box">
+          <h3>Movie's</h3>
+          <p>2 special Movie</p>
+        </div>
+        <div class="info-box">
+          <h3>Studio</h3>
+          <p>Madhouse</p>
+        </div>
+        <div class="info-box">
+          <h3>Genre</h3>
+          <p>Mystery / Thriller</p>
+        </div>
+        <div class="info-box">
+          <h3>Original Work</h3>
+          <p>Tsugumi Ohba</p>
+        </div>
+        <div class="info-box">
+          <h3>Illustration</h3>
+          <p>Takeshi Obata</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELEGRAM -->
+    <section class="telegram">
+      <h2>please join My New<span>
+          Channel</span></h2>
+      <p>
+        Discover more dark thrillers, anime series, and movies! Join our Telegram channel for direct updates, recommendations, and new releases.
+      </p>
+      <a href="https://t.me/TheAKCineWorld" target="_blank" rel="noopener noreferrer" class="telegram-btn">
+        ✈ JOIN OUR TELEGRAM CHANNEL
+      </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>DEATH NOTE • ENTER THE DARK WORLD</p>
+      <div class="owner">AKSH... K.D</div>
+      <p style="margin-top:10px; opacity: 0.7;">Anime Fan Website</p>
+    </footer>
+  </div>
+</body>
+
+</html>
